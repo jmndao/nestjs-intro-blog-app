@@ -1,0 +1,24 @@
+POST http://localhost:3000/posts
+Content-Type: application/json
+
+{
+    "title": "My First Post",
+    "content": "This is the content of my first post.",
+    "slug": "my-first-post",
+    "postType": "post",
+    "status": "draft",
+    "featuredImageUrl": "http://example.com/image.jpg",
+    "schema": "{\"layout\": \"standard\"}",
+    "publishOn": "2024-10-01T10:00:00Z",
+    "tags": ["nestjs", "typescript"],
+    "metaOptions": [
+        {
+            "key": "category",
+            "value": "technology"
+        },
+        {
+            "key": "tags",
+            "value": "nestjs,typescript"
+        }
+    ]
+}
