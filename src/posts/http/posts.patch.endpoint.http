@@ -1,0 +1,13 @@
+PATCH http://localhost:3000/posts
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "My First Blog Post",
+  "status": "published",
+  "content": "This is the content of my first blog post.",
+  "schema": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"My First Blog Post\"}",
+  "featuredImageUrl": "https://example.com/images/featured-image.jpg",
+  "publishOn": "2023-10-01T10:00:00Z",
+  "tags": ["nestjs", "programming", "tutorial"]
+}

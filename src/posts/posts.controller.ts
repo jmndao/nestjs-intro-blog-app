@@ -1,7 +1,8 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { PostsService } from './providers/posts.service';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreatePostDto } from './dtos/create-post.dto';
+import { PatchPostDto } from './dtos/patch-post.dto';
 
 @Controller('posts')
 @ApiTags('Posts')
@@ -25,5 +26,18 @@ export class PostsController {
   public createPost(@Body() createPostDto: CreatePostDto) {
     console.log(createPostDto);
     return 'Post created!';
+  }
+
+  @ApiOperation({
+    summary: 'Update an existing post',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'You get 200 on successful update of post',
+  })
+  @Patch()
+  public updatePost(@Body() patchPostDto: PatchPostDto) {
+    console.log(patchPostDto);
+    return 'Post updated!';
   }
 }
