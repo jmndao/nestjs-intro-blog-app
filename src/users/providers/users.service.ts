@@ -1,4 +1,10 @@
-import { forwardRef, Inject, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  forwardRef,
+  Inject,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { GetUserParamDto } from '../dtos/get-users-param.dto';
 import { AuthService } from 'src/auth/providers/auth.service';
 import { Repository } from 'typeorm';
@@ -22,20 +28,27 @@ export class UsersService {
   ) {}
 
   public async createUser(createUserDto: CreateUserDto) {
-    const existingUser = await this.usersRespository.findOne({
-      where: {
-        email: createUserDto.email,
-      },
-    });
+    try {
+      const existingUser = await this.usersRespository.findOne({
+        where: {
+          email: createUserDto.email,
+        },
+      });
 
-    if (existingUser) {
-      console.log('This user already exist!');
+      if (existingUser) {
+        throw new BadRequestException('Email already in use');
+      }
+
+      let newUser = this.usersRespository.create(createUserDto);
+      newUser = await this.usersRespository.save(newUser);
+
+      return newUser;
+    } catch (error) {
+      throw new InternalServerErrorException(
+        'An unexpected error occurred, please try again later.',
+        { cause: error, description: 'Error creating new user' },
+      );
     }
-
-    let newUser = this.usersRespository.create(createUserDto);
-    newUser = await this.usersRespository.save(newUser);
-
-    return newUser;
   }
 
   /**
@@ -66,6 +79,22 @@ export class UsersService {
    * @returns User object
    */
   public async findOneById(id: number) {
-    return await this.usersRespository.findOneBy({ id });
+    try {
+      const user = await this.usersRespository.findOneBy({ id });
+
+      if (!user) {
+        throw new BadRequestException('User not found');
+      }
+
+      return user;
+    } catch (error) {
+      throw new InternalServerErrorException(
+        'An unexpected error occurred, please try again later.',
+        {
+          cause: error,
+          description: `Error fetching user with ID ${id}`,
+        },
+      );
+    }
   }
 }
