@@ -10,11 +10,12 @@ import {
   IsUrl,
   IsISO8601,
   ValidateNested,
+  MaxLength,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { PostTypeEnum } from '../enums/post-type.enum';
 import { PostStatusEnum } from '../enums/post-status.enum';
-import { CreatePostMetaOptionDto } from './create-post-meta-options.dto';
+import { CreateMetaOptionDto } from '../../meta-options/dtos/create-meta-options.dto';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreatePostDto {
@@ -25,6 +26,7 @@ export class CreatePostDto {
   @IsString()
   @MinLength(4)
   @IsNotEmpty()
+  @MaxLength(255)
   title: string;
 
   @ApiProperty({
@@ -46,6 +48,7 @@ export class CreatePostDto {
     message:
       'Slug can only contain lowercase letters, numbers, and hyphens, and cannot start or end with a hyphen.',
   })
+  @MaxLength(255)
   slug: string;
 
   @ApiProperty({
@@ -80,6 +83,7 @@ export class CreatePostDto {
   })
   @IsOptional()
   @IsUrl()
+  @MaxLength(1024)
   featuredImageUrl?: string;
 
   @ApiProperty({
@@ -102,12 +106,11 @@ export class CreatePostDto {
 
   @ApiPropertyOptional({
     description: 'Meta options for the post',
-    type: [CreatePostMetaOptionDto],
+    type: [CreateMetaOptionDto],
     required: false,
   })
   @IsOptional()
-  @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => CreatePostMetaOptionDto)
-  metaOptions?: CreatePostMetaOptionDto[];
+  @Type(() => CreateMetaOptionDto)
+  metaOptions: CreateMetaOptionDto | null;
 }

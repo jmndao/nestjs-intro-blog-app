@@ -11,14 +11,7 @@ Content-Type: application/json
     "schema": "{\"layout\": \"standard\"}",
     "publishOn": "2024-10-01T10:00:00Z",
     "tags": ["nestjs", "typescript"],
-    "metaOptions": [
-        {
-            "key": "category",
-            "value": "technology"
-        },
-        {
-            "key": "tags",
-            "value": "nestjs,typescript"
-        }
-    ]
+    "metaOptions": {
+        "metaValue": "{\"sidebarEnabled\":true,\"showAuthor\":false,\"showDate\":true}"
+    }
 }

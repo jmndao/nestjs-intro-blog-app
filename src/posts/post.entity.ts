@@ -1,0 +1,77 @@
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { PostStatusEnum } from './enums/post-status.enum';
+import { PostTypeEnum } from './enums/post-type.enum';
+import { MetaOption } from 'src/meta-options/meta-option.entity';
+
+@Entity()
+export class Post {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column({
+    type: 'varchar',
+    length: 255,
+    nullable: false,
+  })
+  title: string;
+
+  @Column({
+    type: 'enum',
+    enum: PostTypeEnum,
+    nullable: false,
+    default: PostTypeEnum.POST,
+  })
+  postType: PostTypeEnum;
+
+  @Column({
+    type: 'varchar',
+    length: 255,
+    unique: true,
+    nullable: false,
+  })
+  slug: string;
+
+  @Column({
+    type: 'enum',
+    enum: PostStatusEnum,
+    nullable: false,
+    default: PostStatusEnum.DRAFT,
+  })
+  status: PostStatusEnum;
+
+  @Column({
+    type: 'text',
+    nullable: true,
+  })
+  content: string;
+
+  @Column({
+    type: 'text',
+    nullable: true,
+  })
+  schema: string;
+
+  @Column({
+    type: 'varchar',
+    length: 1024,
+    nullable: true,
+  })
+  featuredImageUrl: string;
+
+  @Column({
+    type: 'timestamp',
+    nullable: false,
+  })
+  publishOn: Date;
+
+  @Column({
+    type: 'simple-array',
+    nullable: false,
+  })
+  tags: string[];
+
+  @OneToOne(() => MetaOption, (metaOption) => metaOption.post, {
+    cascade: true,
+  })
+  metaOptions: MetaOption | null;
+}
