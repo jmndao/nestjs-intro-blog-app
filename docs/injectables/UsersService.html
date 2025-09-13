@@ -126,6 +126,13 @@
         </p>
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service to manage users</p>
+
+            </p>
 
 
 
@@ -173,7 +180,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="6" class="link-to-prism">src/users/providers/users.service.ts:6</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/users/providers/users.service.ts:9</a></div>
                             </td>
                         </tr>
 
@@ -238,14 +245,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/users/providers/users.service.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/users/providers/users.service.ts:23</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Find all users or filter by parameters</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -256,6 +265,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -270,6 +280,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>DTO containing user filter parameters</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>limit</td>
@@ -282,6 +298,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>Number of users to return</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                         <tr>
                                                 <td>page</td>
@@ -294,6 +316,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>Page number for pagination</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -303,7 +331,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>List of users</p>
+
                             </div>
                 </td>
             </tr>
@@ -331,15 +360,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="31"
-                                    class="link-to-prism">src/users/providers/users.service.ts:31</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/users/providers/users.service.ts:43</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Find a user by ID</p>
+                        <div class="io-description"><p>Find a single user by ID</p>
 </div>
 
                             <div class="io-description">
@@ -351,6 +380,7 @@
                                             <td>Name</td>
                                                 <td>Type</td>
                                             <td>Optional</td>
+                                                <td>Description</td>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -365,6 +395,12 @@
                                             </td>
 
 
+                                            <td>
+                                                    <ul>
+<li>User ID</li>
+</ul>
+
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -374,7 +410,8 @@
 
                         </div>
                             <div class="io-description">
-                                
+                                <p>User object</p>
+
                             </div>
                 </td>
             </tr>
@@ -390,6 +427,9 @@
 import { GetUserParamDto } from &#x27;../dtos/get-users-param.dto&#x27;;
 import { AuthService } from &#x27;src/auth/providers/auth.service&#x27;;
 
+/**
+ * Service to manage users
+ */
 @Injectable()
 export class UsersService {
   constructor(
@@ -398,6 +438,13 @@ export class UsersService {
     private readonly authService: AuthService,
   ) {}
 
+  /**
+   * Find all users or filter by parameters
+   * @param getUserParamDto - DTO containing user filter parameters
+   * @param limit - Number of users to return
+   * @param page - Page number for pagination
+   * @returns List of users
+   */
   public findAll(
     getUserParamDto: GetUserParamDto,
     limit: number,
@@ -414,7 +461,9 @@ export class UsersService {
   }
 
   /**
-   * Find a user by ID
+   * Find a single user by ID
+   * @param id - User ID
+   * @returns User object
    */
   public findOneById(id: string) {
     return { id, firstName: &#x27;John&#x27;, lastName: &#x27;Doe&#x27; };
