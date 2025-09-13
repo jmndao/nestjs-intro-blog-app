@@ -30,7 +30,7 @@ export class PostsController {
     description: 'The posts have been successfully fetched.',
   })
   @Get('{:userId}')
-  public getPosts(@Param('userId') userId: string) {
+  public getPosts(@Param('userId') userId: number) {
     return this.postsService.findAll(userId);
   }
 

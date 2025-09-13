@@ -22,21 +22,31 @@ export class PostsService {
    * @returns The created post
    */
   public async create(createPostDto: CreatePostDto) {
+    const author = await this.usersService.findOneById(createPostDto.authorId);
+
+    if (!author) {
+      return { message: 'Author not found' };
+    }
+
     // Create and save the post
-    let newPost = this.postsRepository.create(createPostDto);
+    let newPost = this.postsRepository.create({
+      ...createPostDto,
+      author,
+    });
     newPost = await this.postsRepository.save(newPost);
 
     return newPost;
   }
 
-  public async findAll(userId: string) {
-    const user = this.usersService.findOneById(userId);
+  public async findAll(userId: number) {
+    const user = await this.usersService.findOneById(userId);
 
     console.log('User found in posts service: ', user);
 
     const posts = await this.postsRepository.find({
       relations: {
         metaOptions: true,
+        author: true,
       },
     });
     return posts;

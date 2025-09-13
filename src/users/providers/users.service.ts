@@ -65,7 +65,7 @@ export class UsersService {
    * @param id - User ID
    * @returns User object
    */
-  public findOneById(id: string) {
-    return { id, firstName: 'John', lastName: 'Doe' };
+  public async findOneById(id: number) {
+    return await this.usersRespository.findOneBy({ id });
   }
 }

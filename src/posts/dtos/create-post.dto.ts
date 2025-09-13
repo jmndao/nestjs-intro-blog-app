@@ -11,6 +11,7 @@ import {
   IsISO8601,
   ValidateNested,
   MaxLength,
+  IsInt,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { PostTypeEnum } from '../enums/post-type.enum';
@@ -113,4 +114,13 @@ export class CreatePostDto {
   @ValidateNested({ each: true })
   @Type(() => CreateMetaOptionDto)
   metaOptions: CreateMetaOptionDto | null;
+
+  @ApiProperty({
+    description: 'ID of the author creating the post',
+    required: true,
+    example: 1,
+  })
+  @IsInt()
+  @IsNotEmpty()
+  authorId: number;
 }

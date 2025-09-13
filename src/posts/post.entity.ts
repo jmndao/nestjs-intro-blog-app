@@ -80,7 +80,7 @@ export class Post {
   @ManyToOne(() => User, (user) => user.posts)
   author: User;
 
-  @OneToOne(() => MetaOption, (metaOption) => metaOption.post, {
+  @OneToOne(() => MetaOption, (metaOptions) => metaOptions.post, {
     cascade: true,
   })
   metaOptions: MetaOption | null;

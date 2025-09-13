@@ -2,9 +2,9 @@ POST http://localhost:3000/posts
 Content-Type: application/json
 
 {
-    "title": "My First Post",
+    "title": "My First Post `2024`",
     "content": "This is the content of my first post.",
-    "slug": "my-first-post",
+    "slug": "my-first-post-2024",
     "postType": "post",
     "status": "draft",
     "featuredImageUrl": "http://example.com/image.jpg",
@@ -13,5 +13,6 @@ Content-Type: application/json
     "tags": ["nestjs", "typescript"],
     "metaOptions": {
         "metaValue": "{\"sidebarEnabled\":true,\"showAuthor\":false,\"showDate\":true}"
-    }
+    },
+    "authorId": 1
 }
