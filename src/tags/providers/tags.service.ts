@@ -48,4 +48,19 @@ export class TagsService {
     await this.tagsRepository.remove(tag);
     return { message: 'Tag deleted successfully' };
   }
+
+  /**
+   * Soft delete a tag by its ID
+   * @param id - ID of the tag to be soft-deleted
+   * @returns Result of the soft deletion operation
+   */
+  public async softDelete(id: number) {
+    const tag = await this.tagsRepository.findOneBy({ id });
+    if (!tag) {
+      return { message: 'Tag not found' };
+    }
+
+    await this.tagsRepository.softRemove(tag);
+    return { message: 'Tag soft-deleted successfully' };
+  }
 }

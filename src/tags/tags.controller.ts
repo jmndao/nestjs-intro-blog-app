@@ -34,4 +34,16 @@ export class TagsController {
   public deleteTag(@Param('id') id: number) {
     return this.tagsService.delete(id);
   }
+
+  /**
+   * Soft delete a tag by its ID
+   * @param id - ID of the tag to be soft-deleted
+   * @returns Result of the soft deletion operation
+   */
+  @ApiOperation({ summary: 'Soft delete a tag by its ID' })
+  @ApiResponse({ status: 200, description: 'The tag has been soft-deleted.' })
+  @Delete('soft/:id')
+  public softDeleteTag(@Param('id') id: number) {
+    return this.tagsService.softDelete(id);
+  }
 }
