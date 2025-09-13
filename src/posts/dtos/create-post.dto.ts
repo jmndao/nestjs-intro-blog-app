@@ -96,14 +96,14 @@ export class CreatePostDto {
   publishOn: Date;
 
   @ApiPropertyOptional({
-    description: 'List of tags associated with the post',
-    example: ['nestjs', 'programming', 'tutorial'],
+    description: 'Array of tag IDs associated with the post',
+    example: [1, 2, 3],
   })
   @IsOptional()
   @IsArray()
-  @IsString({ each: true })
+  @IsInt({ each: true })
   @MinLength(3, { each: true })
-  tags?: string[];
+  tags?: number[];
 
   @ApiPropertyOptional({
     description: 'Meta options for the post',

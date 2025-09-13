@@ -1,6 +1,8 @@
 import {
   Column,
   Entity,
+  JoinTable,
+  ManyToMany,
   ManyToOne,
   OneToOne,
   PrimaryGeneratedColumn,
@@ -9,6 +11,7 @@ import { PostStatusEnum } from './enums/post-status.enum';
 import { PostTypeEnum } from './enums/post-type.enum';
 import { MetaOption } from 'src/meta-options/meta-option.entity';
 import { User } from 'src/users/user.entity';
+import { Tag } from 'src/tags/tag.entity';
 
 @Entity()
 export class Post {
@@ -71,11 +74,9 @@ export class Post {
   })
   publishOn: Date;
 
-  @Column({
-    type: 'simple-array',
-    nullable: false,
-  })
-  tags: string[];
+  @ManyToMany(() => Tag, (tag) => tag.posts)
+  @JoinTable()
+  tags: Tag[];
 
   @ManyToOne(() => User, (user) => user.posts)
   author: User;
