@@ -52,8 +52,7 @@ export class UsersController {
 
   @Post()
   public createUser(@Body() createUserDto: CreateUserDto) {
-    console.log(createUserDto);
-    return 'User created!';
+    return this.usersService.createUser(createUserDto);
   }
 
   @Patch()

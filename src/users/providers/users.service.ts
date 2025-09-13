@@ -4,6 +4,7 @@ import { AuthService } from 'src/auth/providers/auth.service';
 import { Repository } from 'typeorm';
 import { User } from '../user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
+import { CreateUserDto } from '../dtos/create-user.dto';
 
 /**
  * Controller class for '/users' API endpoints
@@ -19,6 +20,23 @@ export class UsersService {
     @InjectRepository(User)
     private readonly usersRespository: Repository<User>,
   ) {}
+
+  public async createUser(createUserDto: CreateUserDto) {
+    const existingUser = await this.usersRespository.findOne({
+      where: {
+        email: createUserDto.email,
+      },
+    });
+
+    if (existingUser) {
+      console.log('This user already exist!');
+    }
+
+    let newUser = this.usersRespository.create(createUserDto);
+    newUser = await this.usersRespository.save(newUser);
+
+    return newUser;
+  }
 
   /**
    * Find all users or filter by parameters
