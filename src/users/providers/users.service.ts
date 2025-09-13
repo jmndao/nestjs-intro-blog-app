@@ -1,9 +1,12 @@
 import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { GetUserParamDto } from '../dtos/get-users-param.dto';
 import { AuthService } from 'src/auth/providers/auth.service';
+import { Repository } from 'typeorm';
+import { User } from '../user.entity';
+import { InjectRepository } from '@nestjs/typeorm';
 
 /**
- * Service to manage users
+ * Controller class for '/users' API endpoints
  */
 @Injectable()
 export class UsersService {
@@ -11,6 +14,10 @@ export class UsersService {
     // Injecting auth service
     @Inject(forwardRef(() => AuthService))
     private readonly authService: AuthService,
+
+    // Injecting user repository
+    @InjectRepository(User)
+    private readonly usersRespository: Repository<User>,
   ) {}
 
   /**
