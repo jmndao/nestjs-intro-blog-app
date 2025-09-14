@@ -4,6 +4,7 @@ import {
   Inject,
   Injectable,
   InternalServerErrorException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { GetUserParamDto } from '../dtos/get-users-param.dto';
 import { AuthService } from 'src/auth/providers/auth.service';
@@ -11,6 +12,7 @@ import { Repository } from 'typeorm';
 import { User } from '../user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateUserDto } from '../dtos/create-user.dto';
+import { CreateUserProvider } from './create-user.provider';
 
 /**
  * Controller class for '/users' API endpoints
@@ -24,31 +26,19 @@ export class UsersService {
 
     // Injecting user repository
     @InjectRepository(User)
-    private readonly usersRespository: Repository<User>,
+    private readonly usersRepository: Repository<User>,
+
+    // Inject create user provider
+    private readonly createUserProvider: CreateUserProvider,
   ) {}
 
+  /**
+   * Create a new user
+   * @param createUserDto - DTO containing user data
+   * @returns The created user
+   */
   public async createUser(createUserDto: CreateUserDto) {
-    try {
-      const existingUser = await this.usersRespository.findOne({
-        where: {
-          email: createUserDto.email,
-        },
-      });
-
-      if (existingUser) {
-        throw new BadRequestException('Email already in use');
-      }
-
-      let newUser = this.usersRespository.create(createUserDto);
-      newUser = await this.usersRespository.save(newUser);
-
-      return newUser;
-    } catch (error) {
-      throw new InternalServerErrorException(
-        'An unexpected error occurred, please try again later.',
-        { cause: error, description: 'Error creating new user' },
-      );
-    }
+    return this.createUserProvider.createUser(createUserDto);
   }
 
   /**
@@ -80,7 +70,7 @@ export class UsersService {
    */
   public async findOneById(id: number) {
     try {
-      const user = await this.usersRespository.findOneBy({ id });
+      const user = await this.usersRepository.findOneBy({ id });
 
       if (!user) {
         throw new BadRequestException('User not found');
@@ -93,6 +83,29 @@ export class UsersService {
         {
           cause: error,
           description: `Error fetching user with ID ${id}`,
+        },
+      );
+    }
+  }
+
+  public async findOneByEmail(email: string) {
+    try {
+      const user = await this.usersRepository.findOneBy({ email });
+
+      if (!user) {
+        throw new UnauthorizedException(
+          'User with the provided email not found',
+          { description: `Email: ${email}` },
+        );
+      }
+
+      return user;
+    } catch (error) {
+      throw new InternalServerErrorException(
+        'An unexpected error occurred, please try again later.',
+        {
+          cause: error,
+          description: `Error fetching user with email ${email}`,
         },
       );
     }
