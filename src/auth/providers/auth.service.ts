@@ -8,6 +8,9 @@ import {
 import { UsersService } from 'src/users/providers/users.service';
 import { SignInDto } from '../dtos/signin.dto';
 import { HashingProvider } from './hashing.provider';
+import { JwtService } from '@nestjs/jwt';
+import type { ConfigType } from '@nestjs/config';
+import jwtConfig from '../config/jwt.config';
 
 @Injectable()
 export class AuthService {
@@ -18,6 +21,13 @@ export class AuthService {
 
     // Inject hashing provider
     private readonly hashingProvider: HashingProvider,
+
+    // Inject JWT service
+    private readonly jwtService: JwtService,
+
+    // Inject JWT Configuration
+    @Inject(jwtConfig.KEY)
+    private readonly jwtCfg: ConfigType<typeof jwtConfig>,
   ) {}
 
   public async login(signInDto: SignInDto) {
@@ -35,8 +45,19 @@ export class AuthService {
         });
       }
 
-      // In a real application, you would generate and return a JWT or session here
-      return { message: 'Login successful', userId: user.id };
+      const payload = { sub: user.id, email: user.email };
+      const accessToken = await this.jwtService.signAsync(payload, {
+        secret: this.jwtCfg.secret,
+        audience: this.jwtCfg.audience,
+        issuer: this.jwtCfg.issuer,
+        expiresIn: this.jwtCfg.accessTokenTtl,
+      });
+
+      return {
+        accessToken,
+        tokenType: 'Bearer',
+        expiresIn: this.jwtCfg.accessTokenTtl,
+      };
     } catch (error) {
       throw new InternalServerErrorException(
         'An unexpected error occurred, please try again later.',
