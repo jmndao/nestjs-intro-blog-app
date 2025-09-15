@@ -8,12 +8,14 @@ import {
   Query,
   DefaultValuePipe,
   ParseIntPipe,
+  UseGuards,
 } from '@nestjs/common';
 import { CreateUserDto } from './dtos/create-user.dto';
 import { GetUserParamDto } from './dtos/get-users-param.dto';
 import { PatchUserDto } from './dtos/patch-user.dto';
 import { UsersService } from './providers/users.service';
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { AccessTokenGuard } from 'src/auth/guards/access-token/access-token.guard';
 
 @Controller('users')
 @ApiTags('Users')
@@ -55,6 +57,14 @@ export class UsersController {
     return this.usersService.createUser(createUserDto);
   }
 
+  @ApiOperation({
+    summary: 'Update user',
+  })
+  @ApiResponse({
+    status: 200,
+    description: 'The user has been successfully updated.',
+  })
+  @UseGuards(AccessTokenGuard)
   @Patch()
   public PatchUser(@Body() patchUserDto: PatchUserDto) {
     console.log(patchUserDto);
